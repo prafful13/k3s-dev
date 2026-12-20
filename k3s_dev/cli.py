@@ -443,13 +443,21 @@ def demo() -> None:
 def project_check(
     path: Annotated[str, typer.Argument()] = ".",
     all_projects: Annotated[
-        bool, typer.Option("--all", help="Check all projects under the all-src workspace")
+        bool, typer.Option("--all", help="Check all projects under the workspace directory")
     ] = False,
+    workspace_dir: Annotated[
+        str | None,
+        typer.Option(
+            "--workspace",
+            envvar="K3S_DEV_WORKSPACE",
+            help="Workspace root for --all (defaults to current working directory)",
+        ),
+    ] = None,
 ) -> None:
-    """Lint a project directory against all-src conventions."""
+    """Lint a project directory against k3s-dev conventions."""
     from pathlib import Path
 
-    workspace = Path("/Users/prafful/Documents/all-src")
+    workspace = Path(workspace_dir).expanduser().resolve() if workspace_dir else Path.cwd()
     if all_projects:
         project_dirs = [d for d in workspace.iterdir() if d.is_dir() and not d.name.startswith(".")]
     else:
