@@ -1,10 +1,14 @@
 # k3s-dev
 
+[![CI](https://github.com/prafful13/k3s-dev/actions/workflows/ci.yml/badge.svg)](https://github.com/prafful13/k3s-dev/actions/workflows/ci.yml)
+
 A CLI that bootstraps a full local k3s development environment on macOS in one command — namespaces, Bitnami Sealed Secrets controller, Postgres instances, and macOS LaunchAgents.
 
 The problem it solves: every project that deploys to k3s requires the same boilerplate — provision a namespace, install the Sealed Secrets controller, stand up a Postgres database, wire up secrets. This tool does all of it idempotently and tracks what it provisioned in `~/.k3s-dev/state.json` so you can inspect, update, or tear it down later.
 
 **Prerequisites:** [Rancher Desktop](https://rancherdesktop.io/) (provides k3s + kubectl on macOS). Optional: `brew install kubeseal` for Sealed Secrets workflows.
+
+**Architecture & Security Model:** See [ARCHITECTURE.md](ARCHITECTURE.md) for system diagrams, Keychain → `kubeseal` secrets flow, and component lifecycle.
 
 ---
 
